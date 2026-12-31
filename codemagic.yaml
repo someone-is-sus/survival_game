@@ -1,0 +1,16 @@
+workflows:
+  ios-build:
+    name: iOS Build
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --project "HOLDFAST.xcodeproj" \
+            --scheme "HOLDFAST" \
+            --configuration "Release"
+    artifacts:
+      - build/ios/ipa/*.ipa
