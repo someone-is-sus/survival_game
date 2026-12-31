@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070a09">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>HOLDFAST</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23070a09%22/%3E%3Cpath d=%22M16 3 29 16 16 29 3 16Z%22 fill=%22none%22 stroke=%22%23f0a63a%22 stroke-width=%222%22/%3E%3Cpath d=%22M11 10v12M21 10v12M11 16h10%22 fill=%22none%22 stroke=%22%23f0a63a%22 stroke-width=%222.2%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/game.css?v=9">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-mark" viewBox="0 0 32 32"><path d="M16 2 30 16 16 30 2 16Z"/><path d="M11 10v12M21 10v12M11 16h10" stroke-width="2.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 8h10v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8Z"/><ellipse cx="12" cy="7" rx="5" ry="2"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-med" viewBox="0 0 24 24"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4Z"/></symbol>
+  <symbol id="i-ammo" viewBox="0 0 24 24"><path d="M7.5 20V9a2.2 2.2 0 0 1 4.4 0v11H7.5ZM12.5 20V9a2.2 2.2 0 0 1 4.4 0v11h-4.4ZM5.5 20h13"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3Z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14"/><path d="M5 19c3-5 7-8 11-9"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 16V8h11l3 4h5v4M2 16h2M8 16h5M19 16h2"/><circle cx="6" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></symbol>
+  <symbol id="i-bandage" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="9" rx="4.5" transform="rotate(-35 12 12)"/><path d="m10 10 4 4M9 13l2-2M13 15l2-2"/></symbol>
+  <symbol id="i-bomb" viewBox="0 0 24 24"><circle cx="11" cy="14" r="6"/><path d="M15 7c1-2 3-3 5-2M17 5l1.5-1.5M18 8h3"/></symbol>
+  <symbol id="i-pry" viewBox="0 0 24 24"><path d="M4 20 17 7M14 4l6 6M6 15l3 3M4.5 19.5l2 2"/></symbol>
+  <symbol id="i-shove" viewBox="0 0 24 24"><path d="M4 12h14M13 7l5 5-5 5M4 7v10"/></symbol>
+  <symbol id="i-use" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-crouch" viewBox="0 0 24 24"><path d="M6 15c0-4 2.5-6 6-6s6 2 6 6M9 5.5a3 3 0 1 1 6 0M8 21h8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 9h12l1 11H5L6 9Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17v.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-gas" viewBox="0 0 24 24"><path d="M5 21h14M7 21V5h10v16M10 9h4M18 8l2 2v8a1.5 1.5 0 0 1-3 0V9"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8l5-5Z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h4l6 4V6l-6 4H4Z"/><path d="M17 8.5c1.5 2 1.5 5 0 7"/></symbol>
+  <symbol id="i-lights" viewBox="0 0 24 24"><path d="M4 8h6a7 7 0 0 1 0 8H4V8ZM14 9l7-3M14 12h8M14 15l7 3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8.2 8 9 4.5-.8 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5L15 9.5"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-3a2 2 0 0 0-2-2h-7v5M7 10.5a1.5 1.5 0 1 0 0 .01"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3s5 4 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 1-6 1-8Z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5c2 2 2 5 0 7M18.5 6c3.5 3.5 3.5 8.5 0 12"/></symbol>
+</defs></svg>
+
+<div id="app">
+  <!-- ================= TITLE ================= -->
+  <section class="screen active" id="screen-title">
+    <img class="bg title-bg" src="art/scavenge_crop.jpg" alt="">
+    <div class="title-grade"></div>
+    <div class="title-rail" aria-hidden="true"><span>STEALTH</span><span>BASE BUILDING</span><span>THE ROAD</span><span>PERMANENT DEATH</span></div>
+    <div class="title-content">
+      <div class="title-kicker"><i></i> A community survival game</div>
+      <div class="title-logo"><svg class="ic title-mark"><use href="#i-mark"></use></svg><span>HOLDFAST</span></div>
+      <h1 class="title-lead">Hold fast to what remains.</h1>
+      <p class="title-copy">Six survivors. One run-down motel. A valley full of the infected.<br>Scavenge in the fog, drive the back roads, and build something worth keeping. If someone falls, they stay fallen.</p>
+      <div class="title-actions">
+        <button type="button" id="btnContinue" class="btn-primary title-btn" data-action="continue" style="display:none">CONTINUE<span>RETURN TO YOUR COMMUNITY</span></button>
+        <button type="button" id="btnNew" class="btn-secondary title-btn" data-action="new-community">NEW COMMUNITY<span>START ON DAY 1</span></button>
+        <button type="button" class="btn-ghost title-btn" data-action="title-help">HOW TO PLAY</button>
+      </div>
+      <div id="titleSaveInfo" class="title-save" style="display:none"></div>
+    </div>
+    <div class="title-foot">v0.1 playable prototype · landscape · tap once to enable sound</div>
+    <div class="title-credit">MILLBROOK VALLEY · PACIFIC NORTHWEST</div>
+    <div class="grain"></div>
+  </section>
+
+  <!-- ================= HOME BASE ================= -->
+  <section class="screen" id="screen-base">
+    <img class="bg base-bg" id="baseBg" src="art/base_crop.jpg" alt="">
+    <div class="base-grade"></div>
+    <header class="topbar" data-topbar="base"></header>
+    <div class="resources" id="baseResources"></div>
+    <aside class="panel notch base-left" id="baseLeft"></aside>
+    <aside class="panel notch base-detail" id="baseDetail"></aside>
+    <div id="baseCallouts"></div>
+    <div class="base-hint" id="baseHint"></div>
+    <div class="grain"></div>
+  </section>
+
+  <!-- ================= FIELD MAP ================= -->
+  <section class="screen" id="screen-map">
+    <canvas id="mapCanvas" class="game-canvas"></canvas>
+    <div class="map-grade"></div>
+    <header class="topbar" data-topbar="map"></header>
+    <aside class="panel notch map-prep" id="mapPrep"></aside>
+    <aside class="map-sites" id="mapSites"></aside>
+    <div class="map-legend">TAP A MARKER OR SITE · AMBER ROUTE = SELECTED · RED RING = LOST PACK</div>
+    <div class="grain"></div>
+  </section>
+
+  <!-- ================= SCAVENGE ================= -->
+  <section class="screen game-screen" id="screen-scavenge">
+    <canvas id="scavCanvas" class="game-canvas"></canvas>
+    <header class="topbar" data-topbar="scavenge"></header>
+
+    <div class="panel notch run-panel scav-run">
+      <div class="panel-kicker" id="scavKicker">Active run</div>
+      <div class="run-head"><h1 id="scavTitle">Search the site</h1><span class="tag" id="scavTag">QUIET</span></div>
+      <p class="run-sub" id="scavSub"></p>
+      <div class="checklist" id="scavChecklist"></div>
+    </div>
+
+    <div class="panel notch threat-panel scav-threat">
+      <div class="threat-head"><div class="panel-kicker plain">Noise</div><span class="val" id="scavNoiseVal">LOW · 0/6</span></div>
+      <div class="segbar" id="scavNoiseBars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="threat-note" id="scavNoiseNote">Wind covers your steps.</div>
+      <div class="divider"></div>
+      <div class="trow"><span>BACKPACK</span><b id="scavPackVal">0 / 8 SLOTS</b></div>
+      <div class="trow"><span>CONDITION</span><b id="scavCondVal" class="green">UNHURT</b></div>
+    </div>
+
+    <div class="panel minimap-wrap" id="scavMinimapWrap"><canvas id="scavMinimap"></canvas></div>
+
+    <div class="joystick" id="scavJoy">
+      <div class="joy-ring"></div><div class="joy-knob" id="scavKnob"></div><span class="joy-label">MOVE</span>
+    </div>
+
+    <div class="quickbar">
+      <button type="button" class="slot" id="qBandage" aria-label="Use bandage"><span class="key">Q1</span><svg class="ic"><use href="#i-bandage"></use></svg><span class="qty" id="qBandageCount">2</span></button>
+      <button type="button" class="slot" id="qFood" aria-label="Eat food"><span class="key">Q2</span><svg class="ic"><use href="#i-food"></use></svg><span class="qty" id="qFoodCount">1</span></button>
+      <button type="button" class="slot" id="qMolotov" aria-label="Throw molotov"><span class="key">Q3</span><svg class="ic"><use href="#i-bomb"></use></svg><span class="qty" id="qMolotovCount">1</span></button>
+      <button type="button" class="slot active" id="qWeapon" aria-label="Switch weapon" data-weapon="melee"><span class="key">Q4</span><svg class="ic"><use href="#i-pry"></use></svg><span class="qty" id="qWeaponCount">∞</span></button>
+    </div>
+
+    <div class="panel notch vitals">
+      <div class="avatar" id="scavAvatar">JM</div>
+      <div class="vitals-main">
+        <div class="vrow"><span class="vname" id="scavName">Jonah Mercer</span><span class="vlevel" id="scavRole">SCAVENGER · LV 1</span></div>
+        <div class="bar-row"><svg class="ic"><use href="#i-heart"></use></svg><div class="bar"><i id="scavHealthBar" style="width:100%"></i></div><em id="scavHealthVal">100</em></div>
+        <div class="bar-row"><svg class="ic"><use href="#i-bolt"></use></svg><div class="bar stam"><i id="scavStaminaBar" style="width:100%"></i></div><em id="scavStaminaVal">100</em></div>
+      </div>
+    </div>
+
+    <button type="button" class="tbtn amber t-strike" id="btnStrike" aria-label="Strike"><svg class="ic"><use href="#i-pry"></use></svg><span id="btnStrikeLabel">Strike</span></button>
+    <button type="button" class="tbtn t-shove" id="btnShove" aria-label="Shove"><svg class="ic"><use href="#i-shove"></use></svg><span>Shove</span></button>
+    <button type="button" class="tbtn outline t-use" id="btnUse" aria-label="Use"><svg class="ic"><use href="#i-use"></use></svg><span id="btnUseLabel">Use</span></button>
+    <button type="button" class="tbtn t-crouch" id="btnCrouch" aria-label="Crouch"><svg class="ic"><use href="#i-crouch"></use></svg><span>Crouch</span></button>
+    <div class="grain"></div>
+  </section>
+
+  <!-- ================= DRIVING ================= -->
+  <section class="screen game-screen" id="screen-drive">
+    <canvas id="driveCanvas" class="game-canvas"></canvas>
+    <div class="drive-grade"></div>
+    <header class="topbar" data-topbar="drive"></header>
+
+    <div class="road-alert" id="roadAlert"><svg class="ic"><use href="#i-warn"></use></svg><span id="roadAlertText">ROADBLOCK AHEAD</span></div>
+
+    <div class="panel notch run-card drive-card">
+      <div class="panel-kicker" id="driveCardKicker">Active run</div>
+      <h2 id="driveCardTitle">Millbrook</h2>
+      <p class="sub" id="driveCardSub"></p>
+      <div class="route">
+        <span class="stop" id="driveStopA">HOME</span>
+        <div class="track"><span class="truck" id="driveRouteDot"><svg class="ic"><use href="#i-truck"></use></svg></span></div>
+        <span class="stop end" id="driveStopB">SITE</span>
+      </div>
+      <div class="divider"></div>
+      <div class="obj"><span class="ring"><i></i></span><div><b id="driveObjTitle"></b><span id="driveObjMeta"></span></div></div>
+      <div class="alert-line"><svg class="ic"><use href="#i-clock"></use></svg><span id="driveAlertLineText"></span></div>
+    </div>
+
+    <div class="panel notch vehicle-card">
+      <div class="v-head"><div><div class="panel-kicker">Vehicle</div><h2 id="vehicleName">The Mule</h2></div><span class="v-tag">4×4</span></div>
+      <div class="v-sub" id="vehicleSub">Kodiak pickup · 1994 · Green</div>
+      <div class="meter"><svg class="ic"><use href="#i-fuel"></use></svg><div class="mbody"><div class="mhead"><span>FUEL</span><b id="driveFuelVal">68%</b></div><div class="mbar"><i id="driveFuelBar" style="width:68%"></i></div></div></div>
+      <div class="meter"><svg class="ic"><use href="#i-shield"></use></svg><div class="mbody"><div class="mhead"><span>CONDITION</span><b id="driveCondVal">82%</b></div><div class="mbar ok"><i id="driveCondBar" style="width:82%"></i></div></div></div>
+      <div class="divider"></div>
+      <div class="section-label">Cargo <span id="driveCargoMeta">0 / 8 slots</span></div>
+      <div class="cargo-tags" id="driveCargoTags"></div>
+    </div>
+
+    <div class="steer-cluster">
+      <span class="cluster-label">Steer · hold to turn</span>
+      <button type="button" class="tbtn drive-btn" id="driveLeft" aria-label="Steer left"><svg class="ic"><use href="#i-left"></use></svg><span>Left</span></button>
+      <button type="button" class="tbtn drive-btn" id="driveRight" aria-label="Steer right"><svg class="ic"><use href="#i-right"></use></svg><span>Right</span></button>
+    </div>
+
+    <div class="panel notch speedo">
+      <div class="speed-main"><span class="speed-num" id="driveSpeedNum">25</span><span class="speed-unit">MPH</span></div>
+      <div class="speed-side">
+        <div><span class="ss-label">GEAR</span><span class="ss-val" id="driveGear">Drive</span></div>
+        <div><span class="ss-label">RANGE</span><span class="ss-val amber" id="driveRange">58 MI</span></div>
+      </div>
+    </div>
+
+    <button type="button" class="tbtn amber drive-btn t-gas" id="driveGas" aria-label="Accelerate"><svg class="ic"><use href="#i-gas"></use></svg><span>Gas</span></button>
+    <button type="button" class="tbtn drive-btn t-brake" id="driveBrake" aria-label="Brake"><svg class="ic"><use href="#i-brake"></use></svg><span>Brake</span></button>
+    <button type="button" class="tbtn drive-btn t-horn" id="driveHorn" aria-label="Horn"><svg class="ic"><use href="#i-horn"></use></svg><span>Horn</span></button>
+    <button type="button" class="tbtn outline drive-btn t-lights" id="driveLights" aria-label="Headlights"><svg class="ic"><use href="#i-lights"></use></svg><span>Lights</span></button>
+    <div class="grain"></div>
+  </section>
+
+  <!-- ================= PERMANENT DEATH ================= -->
+  <section class="screen" id="screen-memorial">
+    <img class="bg loss-bg" src="art/loss_crop.jpg" alt="">
+    <div class="mem-grade"></div>
+    <div class="mem-glow"></div>
+    <div class="vignette"></div>
+    <header class="topbar" data-topbar="memorial"></header>
+    <main class="memorial">
+      <div class="remember" id="memKicker">In memoriam</div>
+      <h1 id="memName">—</h1>
+      <div class="mem-meta" id="memMeta"></div>
+      <p class="mem-quote" id="memQuote"></p>
+      <div class="mem-stats" id="memStats"></div>
+      <div class="divider"></div>
+      <div class="death-rule"><b><i></i>Permanent death</b><p id="memRuleText"></p></div>
+      <div id="memorialPickBox">
+        <div class="steps-head"><b>Who steps up?</b><span>This cannot be undone</span></div>
+        <div class="picks" id="memPicks"></div>
+        <div class="action-row" id="memAction"></div>
+      </div>
+    </main>
+    <aside class="panel notch aftermath" id="memAftermath"></aside>
+    <div class="grain"></div>
+  </section>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/data.js?v=9"></script>
+<script src="js/state.js?v=9"></script>
+<script src="js/audio.js?v=9"></script>
+<script src="js/map.js?v=9"></script>
+<script src="js/driving.js?v=9"></script>
+<script src="js/scavenge.js?v=9"></script>
+<script src="js/ui.js?v=9"></script>
+<script src="js/main.js?v=9"></script>
+</body>
+</html>
