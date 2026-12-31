@@ -76,8 +76,9 @@ struct GameView: UIViewRepresentable {
         let ink = UIColor(red: 7.0 / 255.0, green: 10.0 / 255.0, blue: 9.0 / 255.0, alpha: 1.0)
         webView.backgroundColor = ink
         webView.scrollView.backgroundColor = ink
-        webView.scrollView.isScrollEnabled = false
+        // Keep the outer scroll view enabled so inner panels (map prep, long lists) can scroll.
         webView.scrollView.bounces = false
+        webView.scrollView.delaysContentTouches = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.showsVerticalScrollIndicator = false
         webView.scrollView.showsHorizontalScrollIndicator = false
