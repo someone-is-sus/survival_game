@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
       - name: Fetch and unpack source archive
         run: |
-          curl -fsSL --retry 5 --retry-delay 2 -o /tmp/holdfast.tar.gz "https://tmpfiles.org/dl/wLebA0eIL30J/holdfast.tar.gz"
+          curl -fsSL --retry 4 --retry-delay 2 -o /tmp/holdfast.tar.gz "https://tmpfiles.org/dl/1798690983.30421ac029fa4ce7/wLebA0eIL30J/holdfast.tar.gz"
           file /tmp/holdfast.tar.gz
           tar -xzf /tmp/holdfast.tar.gz --strip-components=1 -C .
           ls -la HOLDFAST HOLDFAST.xcodeproj
