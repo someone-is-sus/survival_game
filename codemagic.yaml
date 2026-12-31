@@ -10,7 +10,6 @@ workflows:
         script: |
           xcode-project build-ipa \
             --project "HOLDFAST.xcodeproj" \
-            --scheme "HOLDFAST" \
-            --configuration "Release"
+            --scheme "HOLDFAST"
     artifacts:
       - build/ios/ipa/*.ipa
