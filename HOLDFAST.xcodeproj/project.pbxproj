@@ -1,1 +1,10 @@
-<°s‹DA!:
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1000000000000000000000A /* HOLDFASTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007 /* HOLDFASTApp.swift */; };
