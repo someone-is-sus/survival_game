@@ -16,8 +16,9 @@ jobs:
           fetch-depth: 0
       - name: Download and extract
         run: |
-          curl -fsSL --retry 4 --retry-delay 2 -o /tmp/sync.tar.gz "https://tmpfiles.org/dl/wveAATFjtR5j/holdfast_sync.tar.gz"
+          curl -fsSL --retry 4 --retry-delay 2 -o /tmp/sync.tar.gz "https://tmpfiles.org/dl/1798738536.67e52981a11a24a5/wveAATFjtR5j/holdfast_sync.tar.gz"
           file /tmp/sync.tar.gz
+          tar -tzf /tmp/sync.tar.gz
           tar -xzf /tmp/sync.tar.gz -C .
           ls -l HOLDFAST/Web/lib/three.min.js HOLDFAST/Web/js/scavenge.js
       - name: Commit
