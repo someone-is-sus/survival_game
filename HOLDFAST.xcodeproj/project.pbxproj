@@ -250,24 +250,22 @@
 /* Begin XCConfigurationList section */
 		A10000000000000000000010 /* Build configuration list for PBXProject "HOLDFAST" */ = {
 			isa = XCConfigurationList;
-			buildSettings = {
-				buildConfigurations = (
-					A10000000000000000000012 /* Debug */,
-					A10000000000000000000013 /* Release */,
-				);
-				defaultConfigurationIsVisible = 0;
-				defaultConfigurationName = Release;
-			};
+			buildConfigurations = (
+				A10000000000000000000012 /* Debug */,
+				A10000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		A10000000000000000000011 /* Build configuration list for PBXNativeTarget "HOLDFAST" */ = {
 			isa = XCConfigurationList;
-			buildSettings = {
-				buildConfigurations = (
-					A10000000000000000000014 /* Debug */,
-					A10000000000000000000015 /* Release */,
-				);
-				defaultConfigurationIsVisible = 0;
-				defaultConfigurationName = Release;
-			};
+			buildConfigurations = (
+				A10000000000000000000014 /* Debug */,
+				A10000000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 	};
 	rootObject = A10000000000000000000001 /* Project object */;
