@@ -20,8 +20,8 @@ workflows:
             --project "HOLDFAST.xcodeproj" \
             --scheme "HOLDFAST"
     artifacts:
-      - build/ios/ipa/*.ipa
+      - build/ibs/ipa/*.ipa
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false
