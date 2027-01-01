@@ -11,6 +11,9 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.ashfield.holdfast
     scripts:
+      - name: Set build number
+        script: |
+          agvtool new-version -all $BUILD_NUMBER
       - name: Set iOS Code Signing
         script: |
           xcode-project use-profiles
