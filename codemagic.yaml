@@ -13,7 +13,7 @@ workflows:
     scripts:
       - name: Set build number
         script: |
-          agvtool new-version -all $BUILD_NUMBER
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" HOLDFAST.xcodeproj/project.pbxproj
       - name: Set iOS Code Signing
         script: |
           xcode-project use-profiles
