@@ -14,17 +14,53 @@ workflows:
       - name: Set build number
         script: |
           sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" HOLDFAST.xcodeproj/project.pbxproj
+      - name: Fetch CC0 textures
+        script: |
+          mkdir -p HOLDFAST/Web/art/tex
+          cd HOLDFAST/Web/art/tex
+          while read -r out url; do
+            curl -fsSL -o "$out" "$url"
+          done <<'EOF'
+          ground_diff.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg
+          ground_nor.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg
+          ground_rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_rough_1k.jpg
+          asphalt_diff.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg
+          asphalt_nor.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg
+          asphalt_rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg
+          concrete_diff.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.jpg
+          concrete_nor.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.jpg
+          concrete_rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_rough_1k.jpg
+          siding_diff.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_plank_siding/weathered_plank_siding_diff_1k.jpg
+          siding_nor.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_plank_siding/weathered_plank_siding_nor_gl_1k.jpg
+          siding_rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_plank_siding/weathered_plank_siding_rough_1k.jpg
+          wood_diff.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg
+          wood_nor.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_nor_gl_1k.jpg
+          wood_rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_rough_1k.jpg
+          bark_diff.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg
+          bark_nor.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg
+          bark_rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_rough_1k.jpg
+          rust_diff.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg
+          rust_nor.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg
+          rust_rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_rough_1k.jpg
+          EOF
+          for f in *_diff.jpg; do sips -Z 512 -s formatOptions 72 "$f" >/dev/null; done
+          for f in *_nor.jpg *_rough.jpg; do sips -Z 256 -s formatOptions 70 "$f" >/dev/null; done
+          du -sh .
       - name: Set iOS Code Signing
         script: |
-          xcode-project use-profiles
-      - name: Build IPA
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          (cd "$HOME/Library/MobileDevice/Provisioning Profiles" && curl -fsSL -o profile.mobileprovision "$CM_PROVISIONING_PROFILE_URL")
+          security import "$CM_CERTIFICATE_PATH" -k "$HOME/Library/Keychains/build.keychain" -P "$CM_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+      - name: Build
         script: |
-          xcode-project build-ipa \
-            --project "HOLDFAST.xcodeproj" \
-            --scheme "HOLDFAST"
+          xcodebuild -project HOLDFAST.xcodeproj -scheme HOLDFAST -configuration Release -sdk iphoneos -archivePath "$HOME/archive.xcarchive" archive
+          xcodebuild -exportArchive -archivePath "$HOME/archive.xcarchive" -exportPath "$HOME/export" -exportOptionsPlist exportOptions.plist
+      - name: Upload to App Store Connect
+        script: |
+          xcrun altool --upload-app --type ios --file "$HOME/export"/*.ipa --username "$APP_STORE_CONNECT_USERNAME" --password "$APP_STORE_CONNECT_PASSWORD"
     artifacts:
-      - build/ios/ipa/*.ipa
+      - export/*.ipa
     publishing:
       app_store_connect:
-        auth: integration
         submit_to_testflight: false
+        submit_to_app_store: false
