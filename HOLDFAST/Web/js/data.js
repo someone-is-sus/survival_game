@@ -111,7 +111,7 @@
       map: { x: 365, y: 330 }, danger: 1, threat: 'Low',
       sub: 'One infected by the pumps. Fog is hiding the road.',
       floor: '#49473c', floorAlt: '#3e3f37', ground: '#2f3b35', roadY: 700,
-      truck: { x: 1128, y: 762, facing: -1 }, spawn: { x: 1050, y: 808 },
+      truck: { x: 766, y: 634, facing: -1 }, spawn: { x: 690, y: 752 },
       floors: [
         { x: 300, y: 170, w: 640, h: 380, color: '#4a473c', label: 'RUSTY SPUR DINER' },
         { x: 812, y: 182, w: 128, h: 178, color: '#3d3b32', label: 'OFFICE' },
@@ -137,7 +137,7 @@
         { id: 'pump', name: 'Fuel pump', x: 1042, y: 500, w: 24, h: 34, kind: 'pump', duration: 2.2, noise: 14, loot: [{ type: 'fuel', qty: 2 }] }
       ],
       spawns: [
-        { x: 660, y: 648, type: 'walker' }, { x: 1010, y: 446, type: 'walker' }, { x: 424, y: 520, type: 'walker' }
+        { x: 540, y: 588, type: 'walker' }, { x: 1010, y: 446, type: 'walker' }, { x: 424, y: 520, type: 'walker' }
       ],
       decor: [
         { kind: 'puddle', x: 1120, y: 690, rx: 62, ry: 20 }, { kind: 'puddle', x: 980, y: 850, rx: 70, ry: 16 },
@@ -150,7 +150,7 @@
       map: { x: 690, y: 210 }, danger: 2, threat: 'High',
       sub: 'Medicine for the infirmary. A runner on the lot.',
       floor: '#444940', ground: '#2d3934', roadY: 700,
-      truck: { x: 1128, y: 762, facing: -1 }, spawn: { x: 1050, y: 808 },
+      truck: { x: 766, y: 634, facing: -1 }, spawn: { x: 690, y: 752 },
       floors: [
         { x: 340, y: 160, w: 600, h: 400, color: '#474b43', label: 'MILLBROOK PHARMACY' },
         { x: 796, y: 172, w: 144, h: 214, color: '#3a3e37', label: 'STOCK ROOM' },
@@ -176,7 +176,7 @@
         { id: 'register', name: 'Counter till', x: 710, y: 392, w: 40, h: 24, kind: 'register', duration: 1.2, noise: 6, loot: [{ type: 'parts', qty: 1 }] }
       ],
       spawns: [
-        { x: 560, y: 656, type: 'walker' }, { x: 590, y: 318, type: 'walker' }, { x: 884, y: 690, type: 'runner' }, { x: 428, y: 680, type: 'walker' }
+        { x: 500, y: 600, type: 'walker' }, { x: 590, y: 318, type: 'walker' }, { x: 980, y: 610, type: 'runner' }, { x: 428, y: 640, type: 'walker' }
       ],
       decor: [
         { kind: 'puddle', x: 1130, y: 682, rx: 60, ry: 18 }, { kind: 'puddle', x: 930, y: 838, rx: 74, ry: 16 },
@@ -189,7 +189,7 @@
       map: { x: 832, y: 430 }, danger: 3, threat: 'Severe',
       sub: 'Parts and fuel. A brute guards the yard.',
       floor: '#45433b', ground: '#2c3832', roadY: 700,
-      truck: { x: 1128, y: 762, facing: -1 }, spawn: { x: 1050, y: 808 },
+      truck: { x: 766, y: 634, facing: -1 }, spawn: { x: 690, y: 752 },
       floors: [
         { x: 300, y: 180, w: 680, h: 400, color: '#47443b', label: 'MILLER HARDWARE' },
         { x: 1040, y: 300, w: 220, h: 300, color: '#3b3d37', label: 'LUMBER YARD' }
@@ -216,7 +216,7 @@
         { id: 'locker', name: 'Office locker', x: 560, y: 510, w: 40, h: 28, kind: 'cabinet', duration: 1.3, noise: 5, loot: [{ type: 'parts', qty: 1 }, { type: 'ammo', qty: 4 }] }
       ],
       spawns: [
-        { x: 700, y: 672, type: 'runner' }, { x: 426, y: 668, type: 'walker' }, { x: 910, y: 676, type: 'walker' },
+        { x: 520, y: 520, type: 'runner' }, { x: 430, y: 610, type: 'walker' }, { x: 930, y: 620, type: 'walker' },
         { x: 640, y: 492, type: 'brute' }, { x: 680, y: 372, type: 'walker' }
       ],
       decor: [
@@ -230,7 +230,7 @@
       map: { x: 555, y: 505 }, danger: 2, threat: 'Moderate',
       sub: 'Fuel pumps and snacks. Watch the canopy.',
       floor: '#44463e', ground: '#2e3a34', roadY: 700,
-      truck: { x: 1128, y: 762, facing: -1 }, spawn: { x: 1050, y: 808 },
+      truck: { x: 766, y: 634, facing: -1 }, spawn: { x: 690, y: 752 },
       floors: [
         { x: 330, y: 180, w: 320, h: 220, color: '#46473e', label: 'GAS & GO' },
         { x: 700, y: 240, w: 360, h: 260, color: '#3d403c', label: 'FUEL CANOPY' },
@@ -260,7 +260,7 @@
         { id: 'pump2', name: 'Pump two', x: 936, y: 352, w: 24, h: 36, kind: 'pump', duration: 2.2, noise: 14, loot: [{ type: 'fuel', qty: 3 }] }
       ],
       spawns: [
-        { x: 650, y: 640, type: 'walker' }, { x: 760, y: 520, type: 'walker' }, { x: 996, y: 452, type: 'walker' }, { x: 486, y: 672, type: 'runner' }
+        { x: 520, y: 560, type: 'walker' }, { x: 840, y: 480, type: 'walker' }, { x: 996, y: 452, type: 'walker' }, { x: 470, y: 640, type: 'runner' }
       ],
       decor: [
         { kind: 'puddle', x: 1110, y: 690, rx: 64, ry: 20 }, { kind: 'puddle', x: 880, y: 846, rx: 76, ry: 16 },
