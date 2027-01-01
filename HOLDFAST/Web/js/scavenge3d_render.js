@@ -7,7 +7,7 @@
   if (!S3D.U || !S3D.B) return;
   const T = () => window.THREE;
   const U = S3D.U, B = S3D.B;
-  const { M, clamp, lerp, buildHuman, setFlash, poseHuman, disposeGroup } = U;
+  const { M, pbrMat, clamp, lerp, buildHuman, setFlash, poseHuman, disposeGroup } = U;
   const CAM_FOV = U.CAM_FOV, CAM_DIST = U.CAM_DIST, CAM_H = U.CAM_H, CAM_LOOK_H = U.CAM_LOOK_H, CAM_LOOK_AHEAD = U.CAM_LOOK_AHEAD, HERO_SCALE = U.HERO_SCALE;
   const FLOOR_TOP = 0.4, WALL_H = 26;
   const PAL = {
@@ -24,6 +24,7 @@
     S3D.d = d;
     disposeGroup(S3D.staticGroup); disposeGroup(S3D.dynGroup);
     S3D.zombies.clear(); S3D.packs = null; S3D.packCount = -1; S3D.containers = []; S3D.fires = []; S3D.tracers = null; S3D.muzzle = null; S3D.searchRing = null; S3D.player = null; S3D.sky = null;
+    S3D.bursts = null; S3D.burstList = [];
     S3D.wallSegs = []; S3D.panes = []; S3D.mist = [];
     for (const pl of S3D.warmLights) S3D.scene.remove(pl);
     S3D.warmLights = [];
@@ -32,9 +33,9 @@
     const def = d.def, W = HF.CONFIG.WORLD_W, H = HF.CONFIG.WORLD_H;
     const pal = PAL[def.id] || PAL.diner;
     const mats = {
-      wood: M({ map: U.woodTex(1, 1, '#6c5438'), roughness: 0.88 }),
+      wood: pbrMat('wood', 1, 1, { color: 0xc7ad88 }),
       woodDark: M({ color: 0x3d3022, roughness: 0.9 }),
-      metal: M({ map: U.woodTex(1, 1, '#5c6452'), roughness: 0.6, metalness: 0.35 }),
+      metal: pbrMat('rust', 1, 1, { color: 0x8d948a, metalness: 0.45 }),
       dark: M({ color: 0x22221f, roughness: 0.7, metalness: 0.35 }),
       pale: M({ color: 0xcfd3c7, roughness: 0.52, metalness: 0.2 }),
       glass: new THREE.MeshStandardMaterial({ color: 0x1e343a, roughness: 0.12, metalness: 0.5, emissive: 0x16303a, emissiveIntensity: 0.7 }),
@@ -50,13 +51,13 @@
     // ---------- ground ----------
     const gbase = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M({ color: 0x2a3830, roughness: 1 }));
     gbase.rotation.x = -Math.PI / 2; gbase.position.set(W / 2, -0.6, H / 2); S3D.staticGroup.add(gbase);
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), M({ map: U.groundTex(W / 170, H / 170), roughness: 0.97 }));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), pbrMat('ground', W / 170, H / 170, { color: 0x6f7a66 }));
     ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, 0, H / 2); ground.receiveShadow = true;
     S3D.staticGroup.add(ground);
 
     // ---------- road + apron ----------
     const roadH = H - def.roadY;
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(W, roadH), M({ map: U.asphaltTex(W / 130, roadH / 130, '#2d3332'), roughness: 0.9 }));
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(W, roadH), pbrMat('asphalt', W / 130, roadH / 130, { color: 0x8a908e }));
     road.rotation.x = -Math.PI / 2; road.position.set(W / 2, 0.07, def.roadY + roadH / 2); road.receiveShadow = true; S3D.staticGroup.add(road);
     const edgeMat = M({ color: 0xb3ae96, roughness: 0.9 });
     const edge = new THREE.Mesh(new THREE.BoxGeometry(W, 0.1, 2.6), edgeMat); edge.position.set(W / 2, 0.12, def.roadY + 10); S3D.staticGroup.add(edge);
@@ -65,7 +66,7 @@
       const dash = new THREE.Mesh(new THREE.BoxGeometry(46, 0.12, 4.6), dashMat);
       dash.position.set(x + 23, 0.13, def.roadY + 112); dash.receiveShadow = true; S3D.staticGroup.add(dash);
     }
-    const apron = new THREE.Mesh(new THREE.BoxGeometry(380, 0.14, def.roadY - 556), M({ map: U.asphaltTex(3, 1.4, '#3a403e'), roughness: 0.9 }));
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(380, 0.14, def.roadY - 556), pbrMat('asphalt', 3, 1.4, { color: 0xa2a8a3 }));
     apron.position.set(940 + 190, 0.1, 556 + (def.roadY - 556) / 2); apron.receiveShadow = true; S3D.staticGroup.add(apron);
     const stopMat = M({ color: 0xc6bfa4, roughness: 0.9 });
     for (let k = 0; k < 5; k++) {
@@ -84,7 +85,7 @@
 
     // ---------- floors ----------
     for (const f of (def.floors || [])) {
-      const mat = M({ map: U.concreteTex(f.w / 90, f.h / 90), color: new THREE.Color(f.color || '#8a8778'), roughness: 0.92 });
+      const mat = pbrMat('concrete', f.w / 90, f.h / 90, { color: 0xcfcab9 });
       const slab = new THREE.Mesh(new THREE.BoxGeometry(f.w, FLOOR_TOP, f.h), mat);
       slab.position.set(f.x + f.w / 2, FLOOR_TOP / 2, f.y + f.h / 2); slab.receiveShadow = true;
       S3D.staticGroup.add(slab);
@@ -93,7 +94,7 @@
       S3D.staticGroup.add(border);
     }
     for (const m of (def.mats || [])) {
-      const mat = new THREE.Mesh(new THREE.BoxGeometry(m.w, 0.4, m.h), M({ color: 0x6e5a40, roughness: 0.95 }));
+      const mat = new THREE.Mesh(new THREE.BoxGeometry(m.w, 0.4, m.h), pbrMat('wood', 1, 1, { color: 0x8f7a5c }));
       mat.position.set(m.x + m.w / 2, FLOOR_TOP + 0.12, m.y + m.h / 2); mat.receiveShadow = true; S3D.staticGroup.add(mat);
     }
 
@@ -102,7 +103,8 @@
     const SEGS = S3D.wallSegs;
     for (const wl of (def.walls || [])) {
       const horiz = wl.w >= wl.h, len = horiz ? wl.w : wl.h;
-      const mat = M({ map: U.sidingTex(len / 46, WALL_H / 30, pal.wall), roughness: 0.93 });
+      const wallCol = new THREE.Color(pal.wall).lerp(new THREE.Color(0xffffff), 0.62);
+      const mat = pbrMat('siding', len / 46, WALL_H / 30, { color: wallCol });
       const m = new THREE.Mesh(new THREE.BoxGeometry(wl.w, WALL_H, wl.h), mat);
       m.position.set(wl.x + wl.w / 2, WALL_H / 2, wl.y + wl.h / 2); m.castShadow = true; m.receiveShadow = true;
       S3D.staticGroup.add(m);
@@ -315,6 +317,14 @@
     tGeo.setDrawRange(0, 0);
     S3D.tracers = new THREE.LineSegments(tGeo, new THREE.LineBasicMaterial({ color: 0xffe0aa, transparent: true, opacity: 0.85 }));
     S3D.tracers.frustumCulled = false; S3D.dynGroup.add(S3D.tracers);
+
+    // ---------- impact bursts (blood, sparks) ----------
+    const bGeo = new THREE.BufferGeometry();
+    bGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(48 * 3), 3));
+    bGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(48 * 3), 3));
+    bGeo.setDrawRange(0, 0);
+    S3D.bursts = new THREE.Points(bGeo, new THREE.PointsMaterial({ size: 3.2, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }));
+    S3D.bursts.frustumCulled = false; S3D.dynGroup.add(S3D.bursts);
 
     // ---------- muzzle flash ----------
     const mMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
