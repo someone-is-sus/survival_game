@@ -60,6 +60,24 @@
     return { skin: 0x727d6d, hair: 0x2a2118, jacket: 0x4a4a40, pants: 0x2f2f29, boots: 0x1b1814, zombie: true, type: 'walker', scale: HERO_SCALE };
   }
 
+  /* ---------- impact bursts ---------- */
+  S3D.burst = function (x, w, kind) {
+    if (!S3D.burstList) S3D.burstList = [];
+    const bl = S3D.burstList;
+    const n = kind === 'fire' ? 0 : (kind === 'melee' ? 14 : 9);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, sp = 14 + Math.random() * (kind === 'melee' ? 78 : 44);
+      const melee = kind === 'melee';
+      bl.push({
+        x, y: 12 + Math.random() * 7, z: w,
+        vx: Math.cos(a) * sp, vy: 24 + Math.random() * 58, vz: Math.sin(a) * sp,
+        ttl: 0.3 + Math.random() * 0.28, max: 0.58,
+        c: melee ? (Math.random() < 0.32 ? 0xffd28a : 0x8a1f18) : 0xb82a1e
+      });
+    }
+    if (bl.length > 48) bl.splice(0, bl.length - 48);
+  };
+
   S3D.render = function (d) {
     if (!S3D.active || !S3D.renderer || !d || !S3D.ready) return;
     const THREE = T();
@@ -72,7 +90,7 @@
     if (S3D.player) {
       poseHuman(S3D.player, {
         x: p.x, y: p.y, face: p.face, moving: !!p.moving, phase: p.anim || 0,
-        crouch: !!d.crouched, swing: d.swing, t
+        crouch: !!d.crouched, swing: d.swing, shove: d.shock, t
       });
       setFlash(S3D.player, d.hurtFlash > 0.55);
     }
@@ -93,7 +111,7 @@
         moving: moving && z.stun <= 0,
         phase: t * spd + z.id * 1.9,
         dead: z.dead, deadT: z.deadT || 0,
-        chase: z.state === 'chase', t
+        chase: z.state === 'chase', stun: z.stun || 0, t
       });
       setFlash(h, z.hitFlash > 0);
     }
@@ -136,6 +154,29 @@
       }
       u.mat.opacity = 0.55 + 0.3 * Math.sin(t * 13 + i);
       u.light.intensity = (0.8 + 0.35 * Math.sin(t * 11 + i)) * life;
+    }
+
+    // ----- impact bursts -----
+    if (S3D.bursts) {
+      const bl = S3D.burstList || (S3D.burstList = []);
+      const geo = S3D.bursts.geometry, pos = geo.attributes.position, col = geo.attributes.color;
+      for (let i = bl.length - 1; i >= 0; i--) {
+        const b = bl[i]; b.ttl -= dt;
+        if (b.ttl <= 0) { bl.splice(i, 1); continue; }
+        b.vy -= 280 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+        if (b.y < 1) { b.y = 1; b.vy *= -0.25; b.vx *= 0.55; b.vz *= 0.55; }
+      }
+      const c = S3D._burstC || (S3D._burstC = new THREE.Color());
+      let n = 0;
+      for (const b of bl) {
+        if (n >= 48) break;
+        pos.setXYZ(n, b.x, b.y, b.z);
+        const k = Math.max(0, b.ttl / b.max);
+        c.setHex(b.c); col.setXYZ(n, c.r * k, c.g * k, c.b * k);
+        n++;
+      }
+      pos.needsUpdate = true; col.needsUpdate = true;
+      geo.setDrawRange(0, n);
     }
 
     // ----- tracers & muzzle -----
