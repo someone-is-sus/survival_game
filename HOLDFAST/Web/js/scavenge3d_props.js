@@ -24,7 +24,7 @@
     const n = all.length;
     const trunkGeo = new THREE.CylinderGeometry(0.04, 0.075, 1, 6);
     const coneGeo = new THREE.ConeGeometry(1, 1, 8);
-    const trunkMat = M({ map: U.barkTex(1, 2), roughness: 0.96 });
+    const trunkMat = U.pbrMat('bark', 1, 2, { color: 0xc9c2b2 });
     const leafMat = M({ color: 0xffffff, roughness: 0.92 });
     const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, n);
     const layers = [];
@@ -103,7 +103,7 @@
   /* ---------- utility poles + sagging wires along the road ---------- */
   B.buildPoles = function (def, W, group) {
     const THREE = T();
-    const wood = M({ color: 0x3a2f24, roughness: 0.95 });
+    const wood = U.pbrMat('wood', 1, 3, { color: 0x7d6c55 });
     const arm = M({ color: 0x2f261d, roughness: 0.95 });
     const insM = M({ color: 0x99a598, roughness: 0.4, metalness: 0.3 });
     const xs = [];
